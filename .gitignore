@@ -1,0 +1,27 @@
+# Local-only build/dev artifacts
+temporary screenshots/
+sin-fondo/
+node_modules/
+
+# Claude Design export bundle (source of truth is the flattened repo)
+design-package/
+design-page.html
+design-page.decoded.html
+
+# Source images for background-removal experiments (not part of the deck)
+ChatGPT Image*.png
+Captura de pantalla*.png
+remove_bg.py
+
+# Original nested project folder (flattened to root)
+presentacion/
+
+# Local screenshot helper (specific to this machine path)
+screenshot-deck.mjs
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

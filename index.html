@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claude Design para Account Managers — COLMEN IA</title>
+<script src="deck-stage.js"></script>
+<style>
+  /* ── Fonts ─────────────────────────────────────────────── */
+  @font-face { font-family: "Anta";     src: url("fonts/Anta-Regular.ttf")     format("truetype"); font-weight: 400; }
+  @font-face { font-family: "TiltNeon"; src: url("fonts/TiltNeon-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Light.ttf")      format("truetype"); font-weight: 300; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Regular.ttf")    format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Italic.ttf")     format("truetype"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Medium.ttf")     format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-SemiBold.ttf")   format("truetype"); font-weight: 600; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.ttf")       format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-ExtraBold.ttf")  format("truetype"); font-weight: 800; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Black.ttf")      format("truetype"); font-weight: 900; }
+
+  /* ── Tokens ────────────────────────────────────────────── */
+  :root {
+    --neon-green:    #12f280;
+    --dark-green:    #09562c;
+    --electric-blue: #0f3bfe;
+    --near-black:    #151716;
+    --white:         #ffffff;
+
+    /* Type scale — 1920×1080 projection */
+    --type-display:  120px;
+    --type-title:    88px;
+    --type-section:  72px;
+    --type-mega:     200px;
+    --type-subtitle: 44px;
+    --type-eyebrow:  26px;
+    --type-body:     32px;
+    --type-small:    26px;
+    --type-caption:  20px;
+
+    /* Spacing */
+    --pad-x:      120px;
+    --pad-y-top:  120px;
+    --pad-y-bot:  140px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0d0c; font-family: "Poppins", sans-serif; color: var(--near-black); }
+  deck-stage { --slide-width: 1920px; --slide-height: 1080px; }
+  deck-stage > section {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+  }
+
+  /* ── Slide chrome (shared) ─────────────────────────────── */
+  .slide-bg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .slide-content {
+    position: relative;
+    z-index: 2;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Util ──────────────────────────────────────────────── */
+  .eyebrow {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: var(--type-eyebrow);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--dark-green);
+  }
+  .eyebrow.on-dark { color: var(--neon-green); }
+  .accent { color: var(--neon-green); }
+  .accent-dark { color: var(--dark-green); }
+  .accent-blue { color: var(--electric-blue); }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 01 — Portada
+     ──────────────────────────────────────────────────────── */
+  .s-cover .slide-content {
+    padding: 140px var(--pad-x);
+    justify-content: flex-end;
+  }
+  .s-cover .pre-title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--neon-green);
+    margin-bottom: 56px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .s-cover .pre-title::before {
+    content: "";
+    width: 80px;
+    height: 2px;
+    background: var(--neon-green);
+    display: inline-block;
+  }
+  .s-cover h1 {
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-size: 132px;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    max-width: 1500px;
+  }
+  .s-cover h1 .for {
+    color: var(--white);
+    opacity: 0.55;
+    font-size: 0.7em;
+  }
+  .s-cover .subtitle {
+    font-family: "TiltNeon", sans-serif;
+    font-size: 44px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 80px;
+    max-width: 1200px;
+    line-height: 1.25;
+  }
+  .s-cover .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 80px;
+  }
+  .s-cover .speaker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .s-cover .speaker .name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+  .s-cover .speaker .role {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.05em;
+  }
+  .s-cover .webinar-tag {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--neon-green);
+    padding: 16px 32px;
+    border: 2px solid var(--neon-green);
+    border-radius: 999px;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 02 — Section divider: Cómo está impactando la IA
+     ──────────────────────────────────────────────────────── */
+  .s-section {
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 30%, rgba(18,242,128,0.18) 0%, rgba(18,242,128,0) 55%),
+      radial-gradient(ellipse 50% 40% at 15% 85%, rgba(15,59,254,0.08) 0%, rgba(15,59,254,0) 60%),
+      linear-gradient(135deg, #050807 0%, #0a100d 50%, #050807 100%);
+  }
+  .s-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, transparent 75%);
+  }
+  .s-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow: inset 0 0 220px rgba(0,0,0,0.75);
+  }
+  .s-section .slide-content {
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 var(--pad-x);
+    position: relative;
+    z-index: 3;
+  }
+  .s-section .stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 1600px;
+  }
+  .s-section .part-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: #12f280;
+    margin-bottom: 56px;
+  }
+  .s-section .part-tag::before {
+    content: "";
+    width: 60px;
+    height: 2px;
+    background: #12f280;
+    border-radius: 2px;
+    box-shadow: 0 0 12px rgba(18,242,128,0.5);
+  }
+  .s-section h2 {
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-size: 132px;
+    line-height: 0.98;
+    letter-spacing: 0.005em;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    text-align: left;
+  }
+  .s-section h2 .ia {
+    color: #12f280;
+    text-shadow:
+      0 0 24px rgba(18,242,128,0.55),
+      0 0 64px rgba(18,242,128,0.25);
+  }
+  .s-section .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.55);
+    max-width: 1200px;
+    line-height: 1.35;
+  }
+  .s-section .kicker .pulse {
+    width: 10px;
+    height: 10px;
+    background: #12f280;
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(18,242,128,0.7);
+    flex-shrink: 0;
+  }
+  .s-section .logo-wm {
+    position: absolute;
+    top: -60px;
+    right: -200px;
+    width: 920px;
+    height: 920px;
+    opacity: 0.10;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 03 — ¿Cómo la IA está transformando los equipos comerciales?
+     (radar chart + quote)
+     ──────────────────────────────────────────────────────── */
+  .s-quote-chart .slide-content {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 var(--pad-x);
+    gap: 100px;
+  }
+  .s-quote-chart .left {
+    flex: 1.05;
+    display: flex;
+    flex-direction: column;
+    max-width: 760px;
+  }
+  .s-quote-chart .tick {
+    width: 88px;
+    height: 6px;
+    background: var(--neon-green);
+    border-radius: 3px;
+    margin-bottom: 56px;
+  }
+  .s-quote-chart h2 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: 64px;
+    line-height: 1.12;
+    color: var(--near-black);
+    margin-bottom: 72px;
+    letter-spacing: -0.01em;
+  }
+  .s-quote-chart .quote-block {
+    border-left: 4px solid var(--neon-green);
+    padding-left: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .s-quote-chart .quote {
+    font-family: "Poppins", sans-serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.55;
+    color: var(--near-black);
+  }
+  .s-quote-chart .quote .pct {
+    color: var(--electric-blue);
+    font-weight: 700;
+    font-style: normal;
+  }
+  .s-quote-chart .source {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--dark-green);
+    letter-spacing: 0.02em;
+  }
+  .s-quote-chart .right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .s-quote-chart .chart-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 48px 40px 40px;
+    box-shadow: 0 24px 64px rgba(9, 86, 44, 0.12), 0 4px 16px rgba(0,0,0,0.06);
+    border: 1px solid rgba(9, 86, 44, 0.08);
+    width: 720px;
+  }
+  .s-quote-chart .chart-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .s-quote-chart .chart-card .chart-title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--near-black);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 03 — 1.7x stat
+     ──────────────────────────────────────────────────────── */
+  .s-stat .slide-content {
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--pad-x);
+    text-align: center;
+  }
+  .s-stat .eyebrow {
+    margin-bottom: 80px;
+  }
+  .s-stat .big-num {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: 360px;
+    line-height: 0.9;
+    color: var(--dark-green);
+    margin-bottom: 64px;
+    letter-spacing: -0.04em;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .s-stat .big-num .x {
+    color: var(--electric-blue);
+    font-weight: 700;
+  }
+  .s-stat .stat-body {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 38px;
+    line-height: 1.45;
+    color: var(--near-black);
+    max-width: 1280px;
+    margin: 0 auto 72px;
+  }
+  .s-stat .stat-body strong {
+    font-weight: 700;
+    color: var(--near-black);
+  }
+  .s-stat .source-rule {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    color: var(--dark-green);
+  }
+  .s-stat .source-rule .rule {
+    width: 80px;
+    height: 3px;
+    background: var(--dark-green);
+  }
+  .s-stat .source-rule .name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     Flip-card system (slide 5 — hover to reveal capacitaciones/desarrollo)
+     ──────────────────────────────────────────────────────── */
+  .flip-card {
+    --accent: #12f280;
+    --fill: #09562c;
+    --fg: #ffffff;
+    --wm: rgba(255,255,255,0.07);
+    /* capa colors */
+    --cap: #0f3bfe;
+    --dev: #12f280;
+    perspective: 1600px;
+    position: relative;
+    min-height: 500px;
+  }
+  .flip-card .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    transition: transform 0.7s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card:hover .flip-inner,
+  .flip-card:focus-within .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-card .face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    overflow: hidden;
+  }
+  .flip-card .front {
+    background: var(--fill);
+    color: var(--fg);
+    padding: 40px 38px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-shadow: 0 20px 56px rgba(9,86,44,0.20);
+  }
+  .flip-card .front.light {
+    background: #ffffff;
+    color: #151716;
+    border: 1px solid rgba(9,86,44,0.10);
+    box-shadow: 0 16px 40px rgba(9,86,44,0.06);
+  }
+  .flip-card .front .top-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    position: relative;
+    z-index: 2;
+  }
+  .flip-card .front .top-meta::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 14px var(--accent);
+  }
+  .flip-card .front .name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 2;
+  }
+  .flip-card .front.light .name { color: #151716; }
+  .flip-card .front .name .hl {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 800;
+  }
+  .flip-card .front .hint {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.85;
+    position: relative;
+    z-index: 2;
+  }
+  .flip-card .front .hint svg { width: 18px; height: 18px; }
+  .flip-card .front .wm {
+    position: absolute;
+    bottom: -110px;
+    right: -28px;
+    font-family: "Anta", sans-serif;
+    font-size: 380px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--wm);
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+  }
+  .flip-card .front.light .wm { color: rgba(9,86,44,0.06); }
+
+  /* Back face */
+  .flip-card .back {
+    transform: rotateY(180deg);
+    display: grid;
+    background: #ffffff;
+    box-shadow: 0 20px 56px rgba(9,86,44,0.18);
+    border: 1px solid rgba(9,86,44,0.10);
+  }
+  .flip-card .back.split {
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+  .flip-card .back.split::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    bottom: 10%;
+    left: 50%;
+    width: 64px;
+    transform: translateX(-50%);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 360' fill='none'><path d='M36 0 L20 145 L40 145 L24 360' stroke='%2312f280' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' fill='rgba(18,242,128,0.18)'/><path d='M36 0 L20 145 L40 145 L24 360' stroke='%23ffffff' stroke-width='1' stroke-linejoin='round' opacity='0.6' fill='none'/></svg>");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    filter: drop-shadow(0 0 16px rgba(18,242,128,0.55)) drop-shadow(0 0 32px rgba(18,242,128,0.25));
+    z-index: 3;
+    pointer-events: none;
+  }
+  .flip-card .back.solo {
+    grid-template-rows: 1fr;
+  }
+  .flip-card .back .pane {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .flip-card .back .pane.cap {
+    background: linear-gradient(135deg, rgba(15,59,254,0.06) 0%, rgba(15,59,254,0.02) 100%);
+  }
+  .flip-card .back .pane.dev {
+    background: linear-gradient(135deg, rgba(18,242,128,0.10) 0%, rgba(18,242,128,0.02) 100%);
+  }
+  .flip-card .back .pane-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .flip-card .back .pane-label::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .flip-card .back .pane.cap .pane-label { color: var(--cap); }
+  .flip-card .back .pane.cap .pane-label::before { background: var(--cap); box-shadow: 0 0 10px var(--cap); }
+  .flip-card .back .pane.dev .pane-label { color: #09562c; }
+  .flip-card .back .pane.dev .pane-label::before { background: #12f280; box-shadow: 0 0 10px #12f280; }
+  .flip-card .back .pane h4 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: #151716;
+    margin: -4px 0 4px;
+  }
+  .flip-card .back .pane ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .flip-card .back .pane ul li {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.35;
+    color: rgba(21,23,22,0.78);
+    padding-left: 22px;
+    position: relative;
+  }
+  .flip-card .back .pane ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+  }
+  .flip-card .back .pane.cap ul li::before { background: var(--cap); }
+  .flip-card .back .pane.dev ul li::before { background: #12f280; }
+  .flip-card .back .pane.solo-pane h4 { font-size: 30px; }
+  .flip-card .back .pane.solo-pane ul li { font-size: 19px; }
+
+  .flip-card.tone-green { --fill: #09562c; --accent: #12f280; --wm: rgba(255,255,255,0.07); }
+  .flip-card.tone-blue  { --fill: #ffffff;  --accent: #0f3bfe; --wm: rgba(9,86,44,0.06); }
+  .flip-card.tone-ink   { --fill: #0e1614; --accent: #12f280; --wm: rgba(255,255,255,0.06); }
+
+     ──────────────────────────────────────────────────────── */
+  .ec-card {
+    --accent: #12f280;
+    --fill: #09562c;
+    --fg: #ffffff;
+    --fg-soft: rgba(255,255,255,0.80);
+    --wm: rgba(255,255,255,0.07);
+    background: var(--fill);
+    color: var(--fg);
+    border-radius: 28px;
+    padding: 40px 38px 36px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-shadow: 0 20px 56px rgba(9,86,44,0.20);
+  }
+  .ec-card.light {
+    --fill: #ffffff;
+    --fg: #151716;
+    --fg-soft: rgba(21,23,22,0.66);
+    --wm: rgba(9,86,44,0.06);
+    border: 1px solid rgba(9,86,44,0.10);
+    box-shadow: 0 16px 40px rgba(9,86,44,0.06);
+  }
+  .ec-card.tone-green { --fill: #09562c; --accent: #12f280; }
+  .ec-card.tone-blue  { --fill: #0a1c66; --accent: #4d7bff; }
+  .ec-card.tone-ink   { --fill: #0e1614; --accent: #12f280; }
+  .ec-card.light.tone-blue  { --fill: #ffffff; --accent: #0f3bfe; }
+  .ec-card.light.tone-green { --fill: #ffffff; --accent: #09562c; }
+
+  .ec-card .top-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    position: relative;
+    z-index: 2;
+  }
+  .ec-card .top-meta::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 14px var(--accent);
+  }
+  .ec-card .name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    position: relative;
+    z-index: 2;
+  }
+  .ec-card .name .hl {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 800;
+  }
+  .ec-card .desc {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--fg-soft);
+    position: relative;
+    z-index: 2;
+    margin-top: -4px;
+  }
+  .ec-card .wm {
+    position: absolute;
+    bottom: -110px;
+    right: -28px;
+    font-family: "Anta", sans-serif;
+    font-size: 380px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    color: var(--wm);
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     Shared centered head (for Sobre Colmen IA + El Mix)
+     ──────────────────────────────────────────────────────── */
+  .eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .eyebrow-pill::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: #12f280;
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(18,242,128,0.7);
+  }
+  .eyebrow-pill .lbl {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #09562c;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 05 — Sobre Colmen IA
+     ──────────────────────────────────────────────────────── */
+  .s-about .slide-content {
+    padding: 90px var(--pad-x) 100px;
+  }
+  .s-about .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .s-about h2 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 1.1;
+    color: #151716;
+    letter-spacing: -0.015em;
+    max-width: 1500px;
+    margin-bottom: 20px;
+  }
+  .s-about h2 .hl {
+    color: #12f280;
+    font-style: italic;
+    font-weight: 700;
+  }
+  .s-about .sub {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.4;
+    color: rgba(21,23,22,0.62);
+    max-width: 1200px;
+    letter-spacing: -0.005em;
+  }
+  .s-about .sub .em {
+    color: #09562c;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .s-about .grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    min-height: 500px;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 06 — El Mix: dos motores
+     ──────────────────────────────────────────────────────── */
+  .s-mix .slide-content {
+    padding: 70px var(--pad-x) 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .s-mix .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .s-mix h2 {
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-size: 68px;
+    line-height: 1.06;
+    color: #151716;
+    letter-spacing: 0.005em;
+    max-width: 1500px;
+    margin-bottom: 18px;
+  }
+  .s-mix h2 em {
+    font-style: normal;
+  }
+  .s-mix .head .insight {
+    font-family: "Poppins", sans-serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.4;
+    color: rgba(21,23,22,0.55);
+    max-width: 1200px;
+    letter-spacing: 0;
+  }
+  .s-mix .head .insight .em {
+    color: #09562c;
+    font-weight: 600;
+    font-style: italic;
+  }
+  .s-mix .motors {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    flex: 1;
+    min-height: 0;
+    align-self: stretch;
+  }
+  .s-mix .motor {
+    border-radius: 32px 32px 0 0;
+    padding: 44px 44px 56px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .s-mix .motor.tech {
+    background: linear-gradient(160deg, #0a4b27 0%, #073d20 60%, #052915 100%);
+    color: #fff;
+    box-shadow: 0 24px 56px rgba(9,86,44,0.30);
+  }
+  .s-mix .motor.human {
+    background: #ffffff;
+    color: #151716;
+    border: 1px solid rgba(9,86,44,0.10);
+    box-shadow: 0 16px 40px rgba(9,86,44,0.06);
+  }
+  .s-mix .motor .top {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+  .s-mix .motor.tech .top { color: #12f280; }
+  .s-mix .motor.human .top { color: #09562c; }
+  .s-mix .motor .top::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 12px currentColor;
+  }
+  .s-mix .motor .title {
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 0.98;
+    letter-spacing: 0.005em;
+    position: relative;
+    z-index: 2;
+  }
+  .s-mix .motor .title .em {
+    color: #12f280;
+    font-style: italic;
+  }
+  .s-mix .motor.human .title .em { color: #09562c; }
+  .s-mix .motor .body {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+  }
+  .s-mix .motor.tech .body { color: rgba(255,255,255,0.82); }
+  .s-mix .motor.human .body { color: rgba(21,23,22,0.68); }
+  .s-mix .motor ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .s-mix .motor ul li {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 21px;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .s-mix .motor.tech ul li { color: #fff; }
+  .s-mix .motor.human ul li { color: #151716; }
+  .s-mix .motor ul li::before {
+    content: "";
+    width: 28px;
+    height: 2.5px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .s-mix .motor.tech ul li::before { background: #12f280; }
+  .s-mix .motor.human ul li::before { background: #09562c; }
+
+  /* Watermark numeral inside each motor */
+  .s-mix .motor .wm {
+    position: absolute;
+    bottom: -100px;
+    left: -10px;
+    font-family: "Anta", sans-serif;
+    font-size: 340px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+  }
+  .s-mix .motor.tech .wm  { color: rgba(255,255,255,0.05); }
+  .s-mix .motor.human .wm { color: rgba(9,86,44,0.045); }
+
+  .s-mix .plus-hex {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 96px;
+    height: 96px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 48px rgba(9,86,44,0.22);
+    border: 1.5px solid rgba(9,86,44,0.12);
+    z-index: 5;
+  }
+  .s-mix .plus-hex svg {
+    width: 40px;
+    height: 40px;
+    color: #09562c;
+    stroke-width: 2.5;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 05 — Quiénes Somos
+     ──────────────────────────────────────────────────────── */
+  .s-whoweare {
+    background:
+      radial-gradient(ellipse 70% 60% at 85% 50%, rgba(18,242,128,0.16) 0%, rgba(18,242,128,0) 55%),
+      radial-gradient(ellipse 50% 40% at 15% 85%, rgba(15,59,254,0.08) 0%, rgba(15,59,254,0) 60%),
+      linear-gradient(135deg, #050807 0%, #0a100d 50%, #050807 100%);
+  }
+  .s-whoweare::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, transparent 75%);
+  }
+  .s-whoweare::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow: inset 0 0 220px rgba(0,0,0,0.7);
+  }
+  .s-whoweare .slide-content {
+    padding: 130px var(--pad-x) 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .s-whoweare .logo-wm {
+    position: absolute;
+    top: -60px;
+    right: -200px;
+    width: 920px;
+    height: 920px;
+    opacity: 0.10;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  .s-whoweare .head {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 100px;
+    align-items: center;
+    flex: 1;
+    padding-bottom: 60px;
+  }
+  .s-whoweare .left {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    position: relative;
+  }
+  .s-whoweare .left .pre {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #12f280;
+  }
+  .s-whoweare .left .pre::before {
+    content: "";
+    width: 60px;
+    height: 2px;
+    background: #12f280;
+    border-radius: 2px;
+    box-shadow: 0 0 12px rgba(18,242,128,0.5);
+  }
+  .s-whoweare h2 {
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-size: 156px;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+    color: #ffffff;
+  }
+  .s-whoweare h2 .accent {
+    color: #12f280;
+    text-shadow: 0 0 32px rgba(18,242,128,0.4);
+  }
+  .s-whoweare h2 .accent .dot {
+    color: #12f280;
+  }
+  .s-whoweare .right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-left: 2px solid rgba(18,242,128,0.25);
+    padding-left: 56px;
+    position: relative;
+  }
+  .s-whoweare .right::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    background: #12f280;
+    border-radius: 50%;
+    box-shadow: 0 0 16px rgba(18,242,128,0.8);
+  }
+  .s-whoweare .right .quote-mark {
+    font-family: "Anta", sans-serif;
+    font-size: 96px;
+    line-height: 0.7;
+    color: #12f280;
+    opacity: 0.6;
+  }
+  .s-whoweare .lede {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.92);
+    letter-spacing: -0.005em;
+    max-width: 720px;
+  }
+  .s-whoweare .lede .em {
+    color: #12f280;
+    font-weight: 700;
+  }
+  .s-whoweare .lede .nb {
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .s-whoweare .right .sig {
+    margin-top: 12px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .s-whoweare .clients {
+    position: relative;
+    z-index: 2;
+    padding: 32px 0 56px;
+    border-top: 1px solid rgba(18,242,128,0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .s-whoweare .clients-label {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #12f280;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .s-whoweare .clients-label::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: #12f280;
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(18,242,128,0.6);
+  }
+  .s-whoweare .logo-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .s-whoweare .logo-chip {
+    background: #ffffff;
+    border: 1px solid rgba(9,86,44,0.10);
+    border-radius: 18px;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    box-shadow: 0 8px 24px rgba(9,86,44,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .s-whoweare .logo-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(9,86,44,0.10);
+  }
+  .s-whoweare .logo-chip img {
+    max-width: 100%;
+    max-height: 68px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(20%);
+  }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 08 — Comunidad de Claude (premium dark)
+     ──────────────────────────────────────────────────────── */
+  .s-community {
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(18,242,128,0.18) 0%, rgba(18,242,128,0) 55%),
+      radial-gradient(ellipse 50% 40% at 15% 20%, rgba(15,59,254,0.10) 0%, rgba(15,59,254,0) 60%),
+      linear-gradient(135deg, #050807 0%, #0a100d 50%, #050807 100%);
+  }
+  .s-community::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, transparent 75%);
+  }
+  .s-community::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow: inset 0 0 220px rgba(0,0,0,0.75);
+  }
+  .s-community .logo-wm {
+    position: absolute;
+    bottom: -260px;
+    left: -240px;
+    width: 820px;
+    height: 820px;
+    opacity: 0.08;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  .s-community .slide-content {
+    padding: 0 var(--pad-x);
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+  }
+  .s-community .grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 100px;
+    width: 100%;
+    align-items: center;
+  }
+  .s-community .left {
+    display: flex;
+    flex-direction: column;
+  }
+  .s-community .pre {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #12f280;
+    margin-bottom: 44px;
+  }
+  .s-community .pre::before {
+    content: "";
+    width: 60px;
+    height: 2px;
+    background: #12f280;
+    border-radius: 2px;
+    box-shadow: 0 0 12px rgba(18,242,128,0.5);
+  }
+  .s-community h2 {
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-size: 112px;
+    line-height: 0.98;
+    letter-spacing: 0.005em;
+    color: #ffffff;
+    margin-bottom: 40px;
+  }
+  .s-community h2 .accent {
+    color: #12f280;
+    text-shadow: 0 0 28px rgba(18,242,128,0.45);
+  }
+  .s-community .body {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.7);
+    max-width: 620px;
+  }
+
+  /* QR container on right */
+  .s-community .qr-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .s-community .qr-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 36px;
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.5),
+      0 0 0 1px rgba(18,242,128,0.25),
+      0 0 60px rgba(18,242,128,0.18);
+  }
+  .s-community .qr-card::before,
+  .s-community .qr-card::after {
+    content: "";
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border: 3px solid #12f280;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .s-community .qr-card::before {
+    top: -14px;
+    left: -14px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .s-community .qr-card::after {
+    bottom: -14px;
+    right: -14px;
+    border-left: none;
+    border-top: none;
+  }
+  .s-community .qr-card img {
+    display: block;
+    width: 340px;
+    height: 340px;
+    border-radius: 12px;
+    image-rendering: pixelated;
+  }
+  .s-community .qr-caption {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .s-community .qr-caption .top {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #12f280;
+  }
+  .s-community .qr-caption .bot {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: #fff;
+  }
+
+    letter-spacing: 0.04em;
+    padding: 22px 44px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    box-shadow: 0 16px 48px rgba(18,242,128,0.32);
+  }
+  .s-community .cta .arrow {
+    width: 26px; height: 26px;
+    display: inline-block;
+  }
+  .s-community .hint {
+    font-family: "Poppins", sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: rgba(255,255,255,0.6);
+  }
+  .s-community .right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .s-community .badge-stack {
+    position: relative;
+    width: 460px;
+    height: 460px;
+  }
+  .s-community .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(18,242,128,0.25);
+    animation: spin 60s linear infinite;
+  }
+  .s-community .ring.r2 {
+    inset: 30px;
+    border: 1px dashed rgba(18,242,128,0.35);
+    animation: spin 90s linear infinite reverse;
+  }
+  .s-community .ring.r3 {
+    inset: 60px;
+    border: 1px solid rgba(18,242,128,0.15);
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .s-community .center-mark {
+    position: absolute;
+    inset: 90px;
+    background: rgba(18,242,128,0.08);
+    border: 2px solid var(--neon-green);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 0 80px rgba(18,242,128,0.25), inset 0 0 60px rgba(18,242,128,0.1);
+    padding: 0 32px;
+  }
+  .s-community .center-mark .star {
+    width: 60px; height: 60px;
+    margin-bottom: 16px;
+  }
+  .s-community .center-mark .label {
+    font-family: "Anta", sans-serif;
+    font-size: 24px;
+    color: var(--white);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .s-community .center-mark .sub {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--neon-green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .s-community .hex-orbit {
+    position: absolute;
+    width: 56px; height: 56px;
+    background: rgba(18,242,128,0.18);
+    border: 1.5px solid var(--neon-green);
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+  }
+  .s-community .hex-orbit.h1 { top: -10px; left: 50%; transform: translateX(-50%); }
+  .s-community .hex-orbit.h2 { top: 50%; right: -10px; transform: translateY(-50%); }
+  .s-community .hex-orbit.h3 { bottom: -10px; left: 50%; transform: translateX(-50%); }
+  .s-community .hex-orbit.h4 { top: 50%; left: -10px; transform: translateY(-50%); }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 06 — Temario
+     ──────────────────────────────────────────────────────── */
+  .s-agenda .slide-content {
+    padding: 120px var(--pad-x);
+  }
+  .s-agenda .head {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 96px;
+  }
+  .s-agenda .head .eyebrow {
+    margin-bottom: 28px;
+  }
+  .s-agenda h2 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: 92px;
+    line-height: 1.05;
+    color: var(--near-black);
+    letter-spacing: -0.01em;
+  }
+  .s-agenda h2 .accent { color: var(--dark-green); }
+  .s-agenda .items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 16px;
+  }
+  .s-agenda .item {
+    background: var(--white);
+    border-radius: 24px;
+    border: 1px solid rgba(9,86,44,0.12);
+    padding: 56px 48px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    position: relative;
+    box-shadow: 0 12px 32px rgba(9,86,44,0.06);
+  }
+  .s-agenda .item .index {
+    font-family: "Anta", sans-serif;
+    font-size: 80px;
+    color: var(--neon-green);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    -webkit-text-stroke: 2px var(--dark-green);
+    color: transparent;
+  }
+  .s-agenda .item .title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.15;
+    color: var(--near-black);
+    letter-spacing: -0.005em;
+  }
+  .s-agenda .item .desc {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.5;
+    color: rgba(21,23,22,0.6);
+    margin-top: auto;
+  }
+  .s-agenda .item .hex-tag {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    width: 36px;
+    height: 36px;
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+    background: var(--neon-green);
+    opacity: 0.5;
+  }
+  .s-agenda .footer-note {
+    margin-top: 72px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 26px;
+    color: rgba(21,23,22,0.55);
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+  .s-agenda .footer-note .dot {
+    color: var(--neon-green);
+    margin: 0 14px;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 10 — Kickoff: Ahora sí al taller (premium dark closer)
+     ──────────────────────────────────────────────────────── */
+  .s-kickoff {
+    background:
+      radial-gradient(ellipse 65% 60% at 50% 60%, rgba(18,242,128,0.22) 0%, rgba(18,242,128,0) 55%),
+      radial-gradient(ellipse 40% 35% at 18% 18%, rgba(15,59,254,0.10) 0%, rgba(15,59,254,0) 60%),
+      linear-gradient(135deg, #050807 0%, #0a100d 50%, #050807 100%);
+  }
+  .s-kickoff::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, transparent 75%);
+  }
+  .s-kickoff::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow: inset 0 0 240px rgba(0,0,0,0.8);
+  }
+  .s-kickoff .logo-wm {
+    position: absolute;
+    bottom: -340px;
+    right: -300px;
+    width: 1120px;
+    height: 1120px;
+    opacity: 0.11;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  .s-kickoff .slide-content {
+    padding: 0 var(--pad-x);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+  }
+  .s-kickoff .pre {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: #12f280;
+    margin-bottom: 48px;
+  }
+  .s-kickoff .pre::before,
+  .s-kickoff .pre::after {
+    content: "";
+    width: 60px;
+    height: 2px;
+    background: #12f280;
+    border-radius: 2px;
+    box-shadow: 0 0 12px rgba(18,242,128,0.5);
+  }
+  .s-kickoff h2 {
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-size: 140px;
+    line-height: 0.98;
+    letter-spacing: 0.005em;
+    color: #ffffff;
+    margin-bottom: 56px;
+    max-width: 1600px;
+  }
+  .s-kickoff h2 .accent {
+    color: #12f280;
+    text-shadow:
+      0 0 28px rgba(18,242,128,0.55),
+      0 0 80px rgba(18,242,128,0.30);
+    font-style: italic;
+  }
+  .s-kickoff .sub {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.65);
+    max-width: 1100px;
+    margin-bottom: 64px;
+    letter-spacing: -0.005em;
+  }
+  .s-kickoff .sub .em {
+    color: #fff;
+    font-weight: 600;
+  }
+  .s-kickoff .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 44px;
+    border: 1.5px solid rgba(18,242,128,0.55);
+    border-radius: 999px;
+    background: rgba(18,242,128,0.06);
+    backdrop-filter: blur(6px);
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #12f280;
+    box-shadow: 0 0 40px rgba(18,242,128,0.18);
+  }
+  .s-kickoff .go .arrow {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* ────────────────────────────────────────────────────────
+     SLIDE 11 — Desafío: Coca-Cola Colombia
+     ──────────────────────────────────────────────────────── */
+  .s-challenge .slide-content {
+    padding: 50px var(--pad-x) 50px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    grid-template-rows: auto;
+    gap: 36px;
+    align-items: stretch;
+  }
+  .s-challenge .col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 0;
+  }
+  .s-challenge .col-right {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 56px rgba(9,86,44,0.18);
+    border: 1px solid rgba(9,86,44,0.10);
+    min-height: 100%;
+  }
+  .s-challenge .col-right img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .s-challenge .col-right .img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+  }
+  .s-challenge .col-right .img-tag {
+    position: absolute;
+    left: 24px;
+    bottom: 22px;
+    right: 24px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .s-challenge .col-right .img-tag .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #F40000;
+    box-shadow: 0 0 12px rgba(244,0,0,0.7);
+  }
+  .s-challenge .col-right .img-tag .t {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .s-challenge .head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .s-challenge h2 {
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-size: 54px;
+    line-height: 1.0;
+    color: #151716;
+    letter-spacing: 0.005em;
+  }
+  .s-challenge .pre {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #09562c;
+  }
+  .s-challenge .pre::before {
+    content: "";
+    width: 60px;
+    height: 2px;
+    background: #12f280;
+    border-radius: 2px;
+  }
+  .s-challenge .pre .sep {
+    color: rgba(9,86,44,0.4);
+  }
+  .s-challenge .pre .cli {
+    color: #F40000;
+  }
+  .s-challenge h2 {
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-size: 88px;
+    line-height: 1.0;
+    color: #151716;
+    letter-spacing: 0.005em;
+    max-width: 1500px;
+  }
+  .s-challenge h2 .accent {
+    color: #09562c;
+  }
+  .s-challenge h2 .client {
+    color: #F40000;
+    font-style: italic;
+  }
+  .s-challenge .grid {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 18px;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Checklist panel */
+  .s-challenge .checklist {
+    background: #ffffff;
+    border: 1px solid rgba(9,86,44,0.10);
+    border-radius: 22px;
+    padding: 32px 36px;
+    box-shadow: 0 12px 32px rgba(9,86,44,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .s-challenge .checklist .label {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #09562c;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .s-challenge .checklist .label::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: #12f280;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(18,242,128,0.6);
+  }
+  .s-challenge .checklist .items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 22px;
+    flex: 1;
+  }
+  .s-challenge .check {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(18,242,128,0.06);
+    border: 1px solid rgba(9,86,44,0.10);
+  }
+  .s-challenge .check .box {
+    width: 36px;
+    height: 36px;
+    background: #12f280;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #09562c;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(18,242,128,0.25);
+  }
+  .s-challenge .check .box svg { width: 22px; height: 22px; }
+  .s-challenge .check .num {
+    font-family: "Anta", sans-serif;
+    font-size: 24px;
+    color: #09562c;
+    letter-spacing: 0.05em;
+  }
+  .s-challenge .check .txt {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    color: #151716;
+    letter-spacing: -0.005em;
+  }
+
+  /* Brand rule panel — horizontal compact */
+  .s-challenge .brand-rule {
+    background: #151716;
+    border-radius: 22px;
+    padding: 22px 28px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+  }
+  .s-challenge .brand-rule::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,0,0,0.25) 0%, rgba(244,0,0,0) 70%);
+    pointer-events: none;
+  }
+  .s-challenge .brand-rule .rule-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .s-challenge .brand-rule .label {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #F40000;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .s-challenge .brand-rule .label::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: #F40000;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(244,0,0,0.7);
+  }
+  .s-challenge .brand-rule .rule-text {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.35;
+    color: rgba(255,255,255,0.85);
+    max-width: 540px;
+  }
+  .s-challenge .brand-rule .rule-text strong {
+    color: #fff;
+    font-weight: 700;
+  }
+  .s-challenge .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 76px);
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .s-challenge .swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .s-challenge .swatch .chip {
+    width: 76px;
+    height: 56px;
+    border-radius: 10px;
+  }
+  .s-challenge .swatch .hex {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: #fff;
+  }
+  .s-challenge .swatch.coke-1 .chip { background: #F40000; }
+  .s-challenge .swatch.coke-2 .chip { background: #FE001A; }
+  .s-challenge .swatch.white  .chip { background: #ffffff; border: 1px solid rgba(255,255,255,0.25); }
+  .s-challenge .swatch.black  .chip { background: #000000; border: 1px solid rgba(255,255,255,0.10); }
+
+  /* ────────────────────────────────────────────────────────
+     Custom backgrounds (CSS-built — sharper than PNGs for
+     overlay slides that don't need the brand texture)
+     ──────────────────────────────────────────────────────── */
+  .bg-dark-hero {
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(18,242,128,0.55) 0%, rgba(18,242,128,0) 45%),
+      radial-gradient(ellipse at 30% 70%, rgba(18,242,128,0.35) 0%, rgba(18,242,128,0) 50%),
+      radial-gradient(ellipse at 90% 90%, rgba(18,242,128,0.30) 0%, rgba(18,242,128,0) 45%),
+      linear-gradient(135deg, #061a10 0%, #09562c 60%, #061a10 100%);
+  }
+
+  /* Hex pattern overlay for dark slides */
+  .hex-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.35;
+    pointer-events: none;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'><path d='M15 1 L45 1 L60 26 L45 51 L15 51 L0 26 Z' fill='none' stroke='%2312f280' stroke-width='1' opacity='0.5'/></svg>");
+    background-size: 60px 52px;
+    mix-blend-mode: screen;
+  }
+
+  /* ── Brand stamp (shared across slides) ────────────────── */
+  .brand-mark {
+    position: absolute;
+    top: 56px;
+    right: 64px;
+    z-index: 5;
+    width: 80px;
+    height: auto;
+  }
+  .brand-caption {
+    position: absolute;
+    bottom: 48px;
+    left: 64px;
+    z-index: 5;
+    font-family: "Poppins", sans-serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    color: var(--dark-green);
+  }
+  .brand-caption.on-dark { color: var(--white); opacity: 0.85; }
+  .page-num {
+    position: absolute;
+    bottom: 48px;
+    right: 64px;
+    z-index: 5;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    color: rgba(21,23,22,0.4);
+  }
+  .page-num.on-dark { color: rgba(255,255,255,0.5); }
+
+  /* ────────────────────────────────────────────────────────
+     Floating prev/next nav (always visible, low-key)
+     ──────────────────────────────────────────────────────── */
+  .deck-nav {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    display: flex;
+    gap: 14px;
+    z-index: 9999;
+    opacity: 0.55;
+    transition: opacity 0.25s ease;
+  }
+  .deck-nav:hover { opacity: 1; }
+  .deck-nav-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(9, 86, 44, 0.88);
+    border: 1.5px solid rgba(18, 242, 128, 0.55);
+    color: #12f280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(18, 242, 128, 0.18);
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    padding: 0;
+    font-family: inherit;
+  }
+  .deck-nav-btn:hover {
+    background: #12f280;
+    color: #051a10;
+    transform: translateY(-2px);
+  }
+  .deck-nav-btn:active { transform: translateY(0); }
+  .deck-nav-btn:focus-visible {
+    outline: 2px solid #12f280;
+    outline-offset: 3px;
+  }
+  .deck-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+    background: rgba(9, 86, 44, 0.5);
+  }
+  .deck-nav-btn svg { width: 24px; height: 24px; }
+  .deck-counter {
+    align-self: center;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(9, 86, 44, 0.7);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(18, 242, 128, 0.35);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    min-width: 56px;
+    text-align: center;
+  }
+  @media print {
+    .deck-nav { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<deck-stage>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 01 — PORTADA
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="01 Portada">
+    <img class="slide-bg" src="assets/cover.png" alt="Claude Design para Account Managers — Webinar Colmen IA, 25 mayo, 18:00 COL, Google Meet" style="object-fit: cover;" />
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 02 — Section divider: Cómo está impactando la IA
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="02 Parte 01 — Impacto IA" class="s-section">
+    <!-- Chrome -->
+    <img class="brand-mark" src="assets/logo-icon-green.png" alt="Colmen IA" />
+    <span class="brand-caption on-dark">COLMEN IA</span>
+    <span class="page-num on-dark">02</span>
+
+    <!-- Logo watermark right -->
+    <img class="logo-wm" src="assets/logo-icon-green.png" alt="" />
+
+    <!-- Foreground content -->
+    <div class="slide-content">
+      <div class="stack">
+        <div class="part-tag">Parte 01</div>
+        <h2>Cómo está impactando<br />la <span class="ia">IA</span> el mundo comercial</h2>
+        <div class="kicker">
+          <span class="pulse"></span>
+          Lo que está pasando ahora mismo en los equipos de venta del mundo.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 03 — ¿Cómo la IA está transformando equipos comerciales?
+       (Quote + radar chart)
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="03 IA transforma ventas" class="s-quote-chart">
+    <img class="slide-bg" src="assets/bg-light-green.png" alt="" />
+    <span class="page-num">03</span>
+
+    <div class="slide-content">
+      <div class="left">
+        <div class="tick"></div>
+        <h2>¿Cómo la <span class="accent-dark">IA</span> está transformando los equipos comerciales?</h2>
+        <div class="quote-block">
+          <p class="quote">"Los representantes de ventas tienen una exposición del <span class="pct">62.8%</span>. Su tarea automatizada líder es contactar clientes para demostrar productos y solicitar pedidos."</p>
+          <span class="source">— Anthropic Economic Index</span>
+        </div>
+      </div>
+      <div class="right">
+        <div class="chart-card">
+          <p class="chart-title">Theoretical capability and observed usage by occupational category</p>
+          <img src="assets/radar-chart.png" alt="Radar chart: cobertura teórica vs observada de IA por categoría ocupacional" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 03 — 1.7× stat (McKinsey)
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="04 1.7x cuota mercado" class="s-stat">
+    <img class="slide-bg" src="assets/bg-light-blue.png" alt="" />
+    <span class="page-num">04</span>
+
+    <div class="slide-content">
+      <span class="eyebrow">¿Qué conseguimos con esta actualización?</span>
+      <div class="big-num"><span>1.7</span><span class="x">×</span></div>
+      <p class="stat-body">Los equipos comerciales que combinan experiencias personalizadas con IA generativa tienen <strong>1.7 veces más probabilidades</strong> de aumentar su cuota de mercado.</p>
+      <div class="source-rule">
+        <span class="rule"></span>
+        <span class="name">McKinsey &amp; Company</span>
+        <span class="rule"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 05 — Quiénes Somos
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="05 Quiénes Somos" class="s-whoweare">
+    <img class="brand-mark" src="assets/logo-icon-green.png" alt="Colmen IA" />
+    <span class="brand-caption on-dark">COLMEN IA</span>
+    <span class="page-num on-dark">05</span>
+
+    <img class="logo-wm" src="assets/logo-icon-green.png" alt="" />
+
+    <div class="slide-content">
+      <div class="head">
+        <div class="left">
+          <span class="pre">Agencia de IA · Bogotá</span>
+          <h2>Somos<br /><span class="accent">Colmen IA<span class="dot">.</span></span></h2>
+        </div>
+
+        <div class="right">
+          <div class="quote-mark">“</div>
+          <p class="lede">Llevamos a tu empresa al <span class="em">frente de la revolución de la IA</span>, sin que te quedes atrás.</p>
+          <span class="sig">— Colmen IA</span>
+        </div>
+      </div>
+
+      <div class="clients">
+        <span class="clients-label">Algunas marcas que ya confían en nosotros</span>
+        <div class="logo-row">
+          <div class="logo-chip"><img src="assets/client-bbm.png" alt="BBM Producciones" /></div>
+          <div class="logo-chip"><img src="assets/client-exiplast.png" alt="Exiplast" /></div>
+          <div class="logo-chip"><img src="assets/client-ilr.png" alt="ILR Construcciones" /></div>
+          <div class="logo-chip"><img src="assets/client-stratumtec.png" alt="Stratumtec" /></div>
+          <div class="logo-chip"><img src="assets/client-workflow.png" alt="Workflow" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 06 — El Mix: dos motores
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="06 El Mix" class="s-mix">
+    <img class="slide-bg" src="assets/bg-light-green.png" alt="" />
+    <span class="page-num">06</span>
+
+    <div class="slide-content">
+      <div class="head">
+        <div class="eyebrow-pill"><span class="lbl">El marco · Dos motores</span></div>
+        <h2>El mix que hace que tus desarrollos <em>funcionen</em>.</h2>
+        <p class="insight">Sin <span class="em">adaptación cultural</span>, toda implementación está condenada a fracasar.</p>
+      </div>
+
+      <div class="motors">
+        <article class="motor tech">
+          <span class="top">01 · Motor tecnológico</span>
+          <span class="title">Desarrollo<br /><span class="em">tecnológico.</span></span>
+          <p class="body">Sistemas que automatizan, integran y analizan tu operación comercial.</p>
+          <ul>
+            <li>Bots, automatizaciones y flujos en CRM</li>
+            <li>Integraciones a la medida con tu stack</li>
+            <li>Análisis y reporting de pipeline</li>
+          </ul>
+          <span class="wm">01</span>
+        </article>
+
+        <article class="motor human">
+          <span class="top">02 · Motor humano</span>
+          <span class="title">Adopción<br /><span class="em">humana.</span></span>
+          <p class="body">Capacitación, acompañamiento y medición de uso — para que el equipo lo use en su día a día.</p>
+          <ul>
+            <li>Capacitación práctica con casos reales</li>
+            <li>Acompañamiento al equipo comercial</li>
+            <li>Medición de uso y adopción real</li>
+          </ul>
+          <span class="wm">02</span>
+        </article>
+
+        <div class="plus-hex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 06 — Sobre Colmen IA (moved after El Mix)
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="07 Sobre Colmen IA" class="s-about">
+    <img class="slide-bg" src="assets/bg-light-green.png" alt="" />
+    <span class="page-num">07</span>
+
+    <div class="slide-content">
+      <div class="head">
+        <div class="eyebrow-pill"><span class="lbl">Sobre Colmen IA · 3 áreas clave</span></div>
+        <h2>Tu partner de <span class="hl">transformación digital</span> con IA.</h2>
+        <p class="sub">Para que escales <span class="em">al ritmo que mereces</span>.</p>
+      </div>
+
+      <div class="grid3">
+        <article class="flip-card tone-green" tabindex="0">
+          <div class="flip-inner">
+            <div class="face front">
+              <div class="top-meta">01 · Comercial</div>
+              <span class="name"><span class="hl">Ventas</span></span>
+              <span class="hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+                Pasa el cursor
+              </span>
+              <span class="wm">01</span>
+            </div>
+            <div class="face back split">
+              <div class="pane cap">
+                <span class="pane-label">Capacitación</span>
+                <h4>Equipo comercial más afilado</h4>
+                <ul>
+                  <li>Presentaciones a la medida</li>
+                  <li>Lead Scraping</li>
+                  <li>Automatización de Lead Nurturing</li>
+                </ul>
+              </div>
+              <div class="pane dev">
+                <span class="pane-label">Desarrollo</span>
+                <h4>Tecnología que vende por ti</h4>
+                <ul>
+                  <li>Asistente en reuniones comerciales</li>
+                  <li>Enriquecimiento automatizado de CRM</li>
+                  <li>Prospección automatizada</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card tone-blue" tabindex="0">
+          <div class="flip-inner">
+            <div class="face front light">
+              <div class="top-meta">02 · Growth</div>
+              <span class="name"><span class="hl">Marketing</span></span>
+              <span class="hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+                Pasa el cursor
+              </span>
+              <span class="wm">02</span>
+            </div>
+            <div class="face back split">
+              <div class="pane cap">
+                <span class="pane-label">Capacitación</span>
+                <h4>Creatividad con IA</h4>
+                <ul>
+                  <li>Creación de Media IA</li>
+                  <li>Modelos de análisis de datos de Pauta</li>
+                </ul>
+              </div>
+              <div class="pane dev">
+                <span class="pane-label">Desarrollo</span>
+                <h4>Crecimiento siempre prendido</h4>
+                <ul>
+                  <li>Automatización de Pauta</li>
+                  <li>Automatización de estrategia orgánica</li>
+                  <li>AI Community Manager</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card tone-ink" tabindex="0">
+          <div class="flip-inner">
+            <div class="face front">
+              <div class="top-meta">03 · Back-office</div>
+              <span class="name">Operaciones, <span class="hl">Fiscal y Contabilidad</span></span>
+              <span class="hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+                Pasa el cursor
+              </span>
+              <span class="wm">03</span>
+            </div>
+            <div class="face back solo">
+              <div class="pane dev solo-pane">
+                <span class="pane-label">Desarrollo</span>
+                <h4>Back-office en piloto automático</h4>
+                <ul>
+                  <li>Asistente de cotizaciones y facturación electrónica</li>
+                  <li>Integraciones con Siigo y sistemas contables</li>
+                  <li>Cruce de cuentas y validación de saldos</li>
+                  <li>Recordatorios a clientes de cuentas vencidas</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 07 — Comunidad de Claude
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="08 Comunidad COLMEN IA" class="s-community">
+    <img class="brand-mark" src="assets/logo-icon-green.png" alt="Colmen IA" />
+    <span class="brand-caption on-dark">COLMEN IA</span>
+    <span class="page-num on-dark">08</span>
+
+    <img class="logo-wm" src="assets/logo-icon-green.png" alt="" />
+
+    <div class="slide-content">
+      <div class="grid">
+        <div class="left">
+          <span class="pre">Antes de empezar</span>
+          <h2>Únete a la<br /><span class="accent">comunidad<br />COLMEN IA.</span></h2>
+          <p class="body">Plantillas, sesiones en vivo e intercambio de prompts para Account Managers que usan IA todos los días.</p>
+        </div>
+
+        <div class="right">
+          <div class="qr-wrap">
+            <div class="qr-card">
+              <img src="assets/qr-comunidad.png" alt="QR para unirse a la comunidad de Claude por WhatsApp" />
+            </div>
+            <div class="qr-caption">
+              <span class="top">Escanea para unirte</span>
+              <span class="bot">Comunidad WhatsApp · COLMEN IA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 06 — Temario del día
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="09 Temario" class="s-agenda">
+    <img class="slide-bg" src="assets/bg-light-green.png" alt="" />
+    <span class="page-num">09</span>
+
+    <div class="slide-content">
+      <div class="head">
+        <span class="eyebrow">Lo que veremos hoy</span>
+        <h2>Temario <span class="accent">del día</span>.</h2>
+      </div>
+
+      <div class="items">
+        <div class="item">
+          <span class="hex-tag"></span>
+          <span class="index">01</span>
+          <span class="title">Introducción a Claude Design</span>
+          <p class="desc">Qué es, por qué importa para un Account Manager y cómo cambia la forma de preparar propuestas.</p>
+        </div>
+        <div class="item">
+          <span class="hex-tag"></span>
+          <span class="index">02</span>
+          <span class="title">¿Qué es un Design System?</span>
+          <p class="desc">El lenguaje visual de tu marca, convertido en reglas. Cómo enseñárselo a Claude para que diseñe consistente.</p>
+        </div>
+        <div class="item">
+          <span class="hex-tag"></span>
+          <span class="index">03</span>
+          <span class="title">Creando nuestro primer deck</span>
+          <p class="desc">De cero a deck cerrado en una sesión: brief, diseño, iteración y entrega lista para presentar.</p>
+        </div>
+      </div>
+
+      <p class="footer-note">Sesión práctica<span class="dot">·</span>60 minutos<span class="dot">·</span>Preguntas al final</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 10 — Kickoff (closer)
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="10 ¡Manos a la obra!" class="s-kickoff">
+    <img class="brand-mark" src="assets/logo-icon-green.png" alt="Colmen IA" />
+    <span class="brand-caption on-dark">COLMEN IA</span>
+    <span class="page-num on-dark">10</span>
+
+    <img class="logo-wm" src="assets/logo-icon-green.png" alt="" />
+
+    <div class="slide-content">
+      <div>
+        <div class="pre">Y ahora sí</div>
+        <h2>A nuestro taller<br />de <span class="accent" style="text-align: justify">Claude Design.</span></h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 11 — Desafío: Propuesta para Coca-Cola Colombia
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="11 Desafío Coca-Cola" class="s-challenge">
+    <img class="slide-bg" src="assets/bg-light-green.png" alt="" />
+    <span class="page-num">11</span>
+
+    <div class="slide-content">
+      <div class="col-left">
+        <div class="head">
+          <div class="pre">El desafío <span class="sep">·</span> <span class="cli">Coca-Cola Colombia</span></div>
+          <h2>Propuesta Comercial con <span class="accent">Claude Design</span>.</h2>
+        </div>
+
+        <div class="grid">
+          <div class="checklist">
+            <span class="label">Tu deck debe tener 6 secciones</span>
+            <div class="items">
+              <div class="check">
+                <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+                <span class="num">01</span>
+                <span class="txt">Portada</span>
+              </div>
+              <div class="check">
+                <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+                <span class="num">02</span>
+                <span class="txt">Sobre nosotros</span>
+              </div>
+              <div class="check">
+                <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+                <span class="num">03</span>
+                <span class="txt">Metodología</span>
+              </div>
+              <div class="check">
+                <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+                <span class="num">04</span>
+                <span class="txt">Propuesta comercial</span>
+              </div>
+              <div class="check">
+                <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+                <span class="num">05</span>
+                <span class="txt">Referencias comerciales</span>
+              </div>
+              <div class="check">
+                <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+                <span class="num">06</span>
+                <span class="txt">Cierre</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="brand-rule">
+            <div class="rule-meta">
+              <span class="label">Regla de marca</span>
+              <p class="rule-text">Usa los colores oficiales de <strong>Coca-Cola</strong>. Investiga la identidad visual del cliente y respeta su sistema.</p>
+            </div>
+            <div class="swatches">
+              <div class="swatch coke-1"><div class="chip"></div><span class="hex">#F40000</span></div>
+              <div class="swatch coke-2"><div class="chip"></div><span class="hex">#FE001A</span></div>
+              <div class="swatch white"><div class="chip"></div><span class="hex">#FFFFFF</span></div>
+              <div class="swatch black"><div class="chip"></div><span class="hex">#000000</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <img src="assets/cocacola-centro.png" alt="Centro de abastecimiento de Coca-Cola Colombia" />
+        <div class="img-overlay"></div>
+        <div class="img-tag">
+          <span class="dot"></span>
+          <span class="t">Cliente · Coca-Cola Colombia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<nav class="deck-nav" aria-label="Navegación del deck">
+  <button class="deck-nav-btn" data-action="prev" aria-label="Slide anterior" title="Anterior (←)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <span class="deck-counter" id="deck-counter">1 / 11</span>
+  <button class="deck-nav-btn" data-action="next" aria-label="Slide siguiente" title="Siguiente (→)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+</nav>
+
+<script>
+  (function () {
+    const stage = document.querySelector('deck-stage');
+    if (!stage) return;
+    const nav = document.querySelector('.deck-nav');
+    const counter = document.getElementById('deck-counter');
+    const prevBtn = nav.querySelector('[data-action="prev"]');
+    const nextBtn = nav.querySelector('[data-action="next"]');
+
+    function total() { return stage._slides ? stage._slides.length : stage.children.length; }
+    function current() { return typeof stage._index === 'number' ? stage._index : 0; }
+
+    function render() {
+      const i = current(), n = total();
+      counter.textContent = (i + 1) + ' / ' + n;
+      prevBtn.disabled = i <= 0;
+      nextBtn.disabled = i >= n - 1;
+    }
+
+    function go(delta) {
+      const target = current() + delta;
+      if (target < 0 || target >= total()) return;
+      if (typeof stage.goTo === 'function') stage.goTo(target);
+      else window.dispatchEvent(new KeyboardEvent('keydown', { key: delta > 0 ? 'ArrowRight' : 'ArrowLeft' }));
+    }
+
+    prevBtn.addEventListener('click', () => go(-1));
+    nextBtn.addEventListener('click', () => go(1));
+    stage.addEventListener('slidechange', render);
+    // Initial render once the stage has booted
+    setTimeout(render, 100);
+    setTimeout(render, 600);
+  })();
+</script>
+
+</body>
+</html>
